@@ -6,6 +6,8 @@ According to the project description, the security features that the application
 > Each user can only vote once.
 ### 3. Anonymity of voting
 > No party should be able to associate the vote with the users.
+### 4. Communication Security
+> Use SSL to establish a secure communication channel between the server and the client.
 
 ## Voter authentication
 1. Build an API that registers new users with their name, username, email, and password.
@@ -55,3 +57,71 @@ We separate the vote requests and store them in 2 tables.
 2. `ChoiceVote`: This table keeps track of the choice that users have chosen.
 
 With no foreign keys, we cannot associate votes with users.
+
+## Communication Security
+We implemented SSL on our web application using Spring Security. And of course, we will use a self-signed certificate.
+
+With SSL implemented, the client and server first establish a secure encrypted TCP connection (via the SSL/TLS protocol), and then the client will send the HTTP request (GET, POST, DELETE...) over that encrypted TCP connection.
+
+In order to use SSl we need to create a way for the server and client to exchange the key.
+<br> We have to generate an RSA key pair for this. 
+```
+keytool -genkeypair -keyalg RSA -keysize 2048 -storetype PKCS12 -keystore keystore.p12 -validity 365
+```
+> The generated key will be stored in the file `keystore.p12`.<br> A PKCS12(Public-Key Cryptography Standards) defines an archive-file format for storing server certificates, intermediate certificate if any, and private key into a single encryptable file.
+
+Next, we have to config out application properties to enable our SSL implementation.
+
+```
+server.port=8443
+server.ssl.key-store-type=PKCS12
+server.ssl.key-store=classpath:keystore.p12
+server.ssl.key-store-password=SuperSecretPassword
+security.require-ssl=true
+```
+
+After this, we have to create a configuration file to redirect all HTTP requests to go through the specified port.
+
+**ServerConfig.java**
+```
+@Configuration
+public class ServerConfig {
+
+    @Bean
+    public ServletWebServerFactory servletContainer() {
+        TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory() {
+            @Override
+            protected void postProcessContext(Context context) {
+                SecurityConstraint securityConstraint = new SecurityConstraint();
+                securityConstraint.setUserConstraint("CONFIDENTIAL");
+                SecurityCollection collection = new SecurityCollection();
+                collection.addPattern("/*");
+                securityConstraint.addCollection(collection);
+                context.addConstraint(securityConstraint);
+            }
+        };
+        tomcat.addAdditionalTomcatConnectors(getHttpConnector());
+        return tomcat;
+    }
+
+    private Connector getHttpConnector() {
+        Connector connector = new Connector(TomcatServletWebServerFactory.DEFAULT_PROTOCOL);
+        connector.setScheme("http");
+        connector.setPort(8080);
+        connector.setSecure(false);
+        connector.setRedirectPort(8443);
+        return connector;
+    }
+}
+```
+> In our implementation, we use a "Tomcat", an embedded server, to do redirect the HTTP connection to the secure channel.
+
+Moreover, we will have to include this in our HTTP configuration as well.
+
+**SercufityConfig.java**
+```
+http.requiresChannel().anyRequest().requiresSecure();
+```
+> We will add these lines of codes to enable HTTPS requests.
+
+And that's it.
