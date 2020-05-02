@@ -7,5 +7,6 @@ authentication, repeated voting protection, the anonymity of
 voting, any type of cheating protection.
 
 # Table of contents:
-1. [Project architecture]()
-2. [Security and authentication mechanism]()
+1. [System Architecture](https://github.com/Mr-JNP/ITCS461-ElectionBooth-Backend-v2/wiki/System-Architecture)
+2. [Security and authentication mechanism](https://github.com/Mr-JNP/ITCS461-ElectionBooth-Backend-v2/wiki/Security-and-authentication-mechanism)
+3. [Security Features](https://github.com/Mr-JNP/ITCS461-ElectionBooth-Backend-v2/wiki/Security-Features)
