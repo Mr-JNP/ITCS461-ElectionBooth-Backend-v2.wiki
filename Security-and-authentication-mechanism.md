@@ -7,7 +7,7 @@
 
     **JWT Structure**
     * Base64 (Header)
-    * Base64 (Header)
+    * Base64 (Body)
     * HMAC SHA-256
 
 3. Configure Spring security to restrict access to protected resources. For example.
