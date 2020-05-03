@@ -8,6 +8,8 @@ According to the project description, the security features that the application
 > No party should be able to associate the vote with the users.
 ### 4. Communication Security
 > Use SSL to establish a secure communication channel between the server and the client.
+### 5. Cheating Protection
+> Use JWT to verify the authenticity of the vote.
 
 ## Voter authentication and authorization
 1. Build an API that registers new users with their name, username, email, and password.
@@ -123,5 +125,10 @@ Moreover, we will have to include this in our HTTP configuration as well.
 http.requiresChannel().anyRequest().requiresSecure();
 ```
 > We will add these lines of codes to enable HTTPS requests.
+
+## Cheating Protection
+We must check the authenticity of the vote, and we will use JWT for that. With JWT, User A cannot cast a vote for User B because when casting vote users are required to attach a specific token issue for them or the system will not allow the vote. If the user tries to modify the token, we can use the signature of the token to check whether the token is authentic or not.
+
+[See the detailed implementation](https://github.com/Mr-JNP/ITCS461-ElectionBooth-Backend-v2/wiki/JWT-Explained)
 
 And that's it.
