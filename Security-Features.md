@@ -9,7 +9,7 @@ According to the project description, the security features that the application
 ### 4. Communication Security
 > Use SSL to establish a secure communication channel between the server and the client.
 
-## Voter authentication
+## Voter authentication and authorization
 1. Build an API that registers new users with their name, username, email, and password.
 2. Build an API to let users log in using their username/email and password. After validating the user’s credentials, the API should generate a JWT authentication token and return the token in the response.
 3. Configure Spring security to restrict access to protected resources.
