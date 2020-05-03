@@ -1,6 +1,6 @@
 ## Overview of Security Requirement
 According to the project description, the security features that the application needs to maintain are as follows:
-### 1. Voter authentication
+### 1. Voter authentication and authorization
 > Only authenticated users are allowed to access protected resources.
 ### 2. Repeated voting protection
 > Each user can only vote once.
@@ -15,7 +15,7 @@ According to the project description, the security features that the application
 3. Configure Spring security to restrict access to protected resources.
 > Only logged in users are allowed to cast votes
 ![](https://github.com/Mr-JNP/ITCS461-ElectionBooth-BackEnd/blob/master/Screen%20Shot%202563-04-29%20at%2014.10.57.jpeg) 
-4. Configure Spring security to throw a 401 unauthorized error if a  client tries to access a protected resource without a valid JWT token.
+4. Configure Spring security to throw a 401 unauthorized error if a  client tries to access a protected resource without a valid JWT token. [JWT Explained](https://github.com/Mr-JNP/ITCS461-ElectionBooth-Backend-v2/wiki/JWT-Explained)
 5. Configure Role-based authorization to protect resources on the server.
 > Only users with `ROLE_ADMIN` are allowed to create polls.
 ![](https://github.com/Mr-JNP/ITCS461-ElectionBooth-BackEnd/blob/master/Screen%20Shot%202563-04-29%20at%2014.12.04.jpeg)
