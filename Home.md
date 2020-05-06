@@ -24,9 +24,9 @@ voting, any type of cheating protection.
 * /api/users/{username}/polls [GET]: Get polls created by a user
 
 ## PollController
-* /api/polls [POST]: Create a poll
-> Admin only
 * /api/polls [GET]: Retrieve polls
 * /api/polls/{pollId} [GET]: Retrieve a poll by ID
-* /api/polls/{pollId}/votes [POST]: Cast a vote
 > User only
+* /api/polls/{pollId}/votes [POST]: Cast a vote
+> Admin only
+* /api/polls [POST]: Create a poll
