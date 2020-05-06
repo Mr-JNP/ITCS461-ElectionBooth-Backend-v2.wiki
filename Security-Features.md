@@ -2,23 +2,35 @@
 According to the project description, the security features that the application needs to maintain are as follows:
 ### 1. Voter authentication and authorization
 > Only authenticated users are allowed to access protected resources.
+
 ### 2. Repeated voting protection
 > Each user can only vote once.
+
 ### 3. Anonymity of voting
 > No party should be able to associate the vote with the users.
+
 ### 4. Communication Security
 > Use SSL to establish a secure communication channel between the server and the client.
+
 ### 5. Cheating Protection
 > Use JWT to verify the authenticity of the vote.
 
 ## Voter authentication and authorization
 1. Build an API that registers new users with their name, username, email, and password.
+
 2. Build an API to let users log in using their username/email and password. After validating the user’s credentials, the API should generate a JWT authentication token and return the token in the response.
+
+![Figure 1](https://github.com/Mr-JNP/ITCS461-ElectionBooth-BackEnd/blob/master/lzhrko3j6l8uut86tkz1.png)
+
 3. Configure Spring security to restrict access to protected resources.
+
 > Only logged in users are allowed to cast votes
 ![](https://github.com/Mr-JNP/ITCS461-ElectionBooth-BackEnd/blob/master/Screen%20Shot%202563-04-29%20at%2014.10.57.jpeg) 
+
 4. Configure Spring security to throw a 401 unauthorized error if a  client tries to access a protected resource without a valid JWT token. [JWT Explained](https://github.com/Mr-JNP/ITCS461-ElectionBooth-Backend-v2/wiki/JWT-Explained)
+
 5. Configure Role-based authorization to protect resources on the server.
+
 > Only users with `ROLE_ADMIN` are allowed to create polls.
 ![](https://github.com/Mr-JNP/ITCS461-ElectionBooth-BackEnd/blob/master/Screen%20Shot%202563-04-29%20at%2014.12.04.jpeg)
 
