@@ -129,6 +129,8 @@ http.requiresChannel().anyRequest().requiresSecure();
 ## Cheating Protection
 We must check the authenticity of the vote, and we will use JWT for that. With JWT, User A cannot cast a vote for User B because when casting vote users are required to attach a specific token issue for them or the system will not allow the vote. If the user tries to modify the token, we can use the signature of the token to check whether the token is authentic or not.
 
+![](https://github.com/Mr-JNP/ITCS461-ElectionBooth-BackEnd/blob/master/ProjectStructure-API%20-%20Cast%20a%20vote.jpg)
+
 [See the detailed implementation](https://github.com/Mr-JNP/ITCS461-ElectionBooth-Backend-v2/wiki/JWT-Explained)
 
 And that's it.
